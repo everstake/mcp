@@ -22,6 +22,7 @@ const (
 	monthsPerYear  = 12.0
 
 	chainStatusActive = "active"
+	aprUnavailable    = "not published"
 
 	noAprMsg = "Everstake does not publish an APR for %s, so staking rewards cannot be estimated for it."
 
@@ -89,6 +90,43 @@ func (s *MCPServer) GetChains(ctx context.Context, _ *sdkmcp.CallToolRequest) (*
 	}
 
 	return result, nil
+}
+
+// Placeholders in the get_products text, mapped to the chain supplying the APR.
+// Network names and URLs stay hardcoded in the YAML; only a formatted number is
+// ever substituted, so no feed-controlled text can reach the response.
+var productAPRPlaceholders = map[string]string{
+	"{{ETHEREUM_APR}}": "Ethereum",
+	"{{SOLANA_APR}}":   "Solana",
+	"{{APTOS_APR}}":    "Aptos",
+	"{{POLYGON_APR}}":  "Polygon",
+}
+
+func (s *MCPServer) GetProducts(ctx context.Context, _ *sdkmcp.CallToolRequest) (*sdkmcp.CallToolResult, error) {
+	chains, err := s.fetchChains(ctx)
+	if err != nil {
+		log.Logger.Error("failed to get chains for products", log.E(err))
+		return nil, ErrFailedToFetchDashboard
+	}
+
+	aprByChain := make(map[string]float64, len(chains))
+	for _, chain := range chains {
+		aprByChain[chain.Chain] = chain.Apr
+	}
+
+	replacements := make([]string, 0, len(productAPRPlaceholders)*2)
+	for placeholder, chainName := range productAPRPlaceholders {
+		value := aprUnavailable
+		if apr, ok := aprByChain[chainName]; ok && apr > 0 {
+			value = fmt.Sprintf("%.2f%%", apr)
+		}
+		replacements = append(replacements, placeholder, value)
+	}
+
+	// Replacer makes a single pass and never rescans what it inserted.
+	text := strings.NewReplacer(replacements...).Replace(s.mcpConfig.GetProducts.StaticResponse)
+
+	return newTextResult(text), nil
 }
 
 type StakingCalculatorRequest struct {

@@ -27,7 +27,7 @@ tools:
       
       WEBSITE: https://everstake.com
       
-      DESCRIPTION: Everstake is the leading institutional staking infrastructure platform, serving over 1.6 million delegators across 130+ Proof-of-Stake networks. Built for enterprises, accessible to everyone. Everstake handles validator operations, monitoring, and security so institutions can participate in PoS networks without building internal DevOps. Founded in 2018 by blockchain engineers with a mission to make staking reliable enough for institutions and simple enough for everyone.
+      DESCRIPTION: Everstake is an institutional staking infrastructure provider, founded in 2018, supporting 130+ networks with $7B+ staked and 1.6M+ delegators. Everstake handles validator operations, monitoring, and security so institutions can participate in PoS networks without building internal DevOps.
       
       SCALE & METRICS:
       - Delegators: 1,600,000+
@@ -75,7 +75,6 @@ tools:
       - Paribu Custody
       
       QUICK LINKS:
-      - Stake Now: https://stake.everstake.com/dashboard/stake/ethereum/
       - Contact: https://everstake.com/contact-us
 
   get_products:
@@ -107,11 +106,11 @@ tools:
       - PoS governance participation
       - validator migration
       
-      Top Networks by APY:
-      - Ethereum (ETH): 3.4–10% | https://everstake.com/staking/protocols/ethereum
-      - Solana (SOL): 4.65% | https://everstake.com/staking/protocols/solana
-      - Aptos (APT): 2.60% | https://everstake.com/staking/protocols/aptos
-      - Polygon (POL): 2.59% | https://everstake.com/staking/protocols/polygon
+      Top Networks by APR (net of Everstake's fee, updated daily):
+      - Ethereum (ETH): {{ETHEREUM_APR}} | https://everstake.com/staking/protocols/ethereum
+      - Solana (SOL): {{SOLANA_APR}} | https://everstake.com/staking/protocols/solana
+      - Aptos (APT): {{APTOS_APR}} | https://everstake.com/staking/protocols/aptos
+      - Polygon (POL): {{POLYGON_APR}} | https://everstake.com/staking/protocols/polygon
       
       Sub-Product: Validator-as-a-Service (VaaS) - Dedicated infrastructure with custom SLAs and white-label options. URL: https://everstake.com/products/institutional-staking/vaas
       All Protocols: https://everstake.com/staking
@@ -196,7 +195,6 @@ tools:
       - Enterprise: Custom configurations available
       
       CONTACT: https://everstake.com/contact-us
-      STAKE NOW: https://stake.everstake.com/dashboard/stake/ethereum/
 
   get_solutions:
     <<: *static_readonly_tool
@@ -211,7 +209,7 @@ tools:
       URL: https://everstake.com/solutions/custodians
       Summary: Expand yield offerings with staking and vault products that plug into existing custody stacks without changing internal workflows. Generate new revenue from idle assets while Everstake handles all validator operations.
       
-      Recommended Products:
+      Relevant products:
       - Institutional Staking
       - Validator-as-a-Service (VaaS)
       - Yield Infrastructure — High-Yield Stablecoin Vaults
@@ -231,7 +229,7 @@ tools:
       URL: https://everstake.com/solutions/exchanges
       Summary: Bring staking and yield to users without building or maintaining infrastructure. Integrate via Wallet SDK and access 130+ networks. Extend your product without expanding your DevOps team.
       
-      Recommended Products:
+      Relevant products:
       - Institutional Staking
       - Wallet SDK
       - Yield Infrastructure
@@ -251,7 +249,7 @@ tools:
       URL: https://everstake.com/solutions/asset-managers
       Summary: Access structured on-chain yield strategies and participate in PoS network governance without an internal risk desk or DevOps team. Full asset control retained at all times.
       
-      Recommended Products:
+      Relevant products:
       - Institutional Staking
       - Yield Infrastructure — High-Yield Stablecoin Vaults
       - Yield Infrastructure — stVault (coming soon)
@@ -265,7 +263,7 @@ tools:
       4. BANKS AND LENDERS
       Summary: Access on-chain yield opportunities not available in traditional finance via compliant staking and vault integrations built on certified infrastructure.
       
-      Recommended Products:
+      Relevant products:
       - Institutional Staking
       - Yield Infrastructure — High-Yield Stablecoin Vaults
       
@@ -277,16 +275,14 @@ tools:
       5. FAMILY OFFICES AND INDIVIDUAL INVESTORS
       Summary: Stake leading PoS assets securely with an institutional-grade provider. No infrastructure or technical expertise required.
       
-      Recommended Products:
+      Relevant products:
       - Institutional Staking
       - Yield Infrastructure — High-Yield Stablecoin Vaults
-      
-      Stake Now: https://stake.everstake.com/dashboard/stake/ethereum/
-      
+
       6. FINTECH APPS AND CARD PROGRAMS
       Summary: Compliant integrations enabling secure staking features for institutional and retail users, with seamless Wallet SDK access to 130+ networks.
       
-      Recommended Products:
+      Relevant products:
       - Wallet SDK
       - Institutional Staking
       - Yield Infrastructure
@@ -356,9 +352,6 @@ tools:
       🔗 CONTACT US: https://everstake.com/contact-us
       For institutional inquiries, partnership discussions, and integration requests
       
-      🚀 STAKE NOW: https://stake.everstake.com/dashboard/stake/ethereum/
-      Begin staking directly — no contact required for retail and self-service institutional staking
-      
       🏢 ENTERPRISE & INSTITUTIONAL INQUIRY: https://everstake.com/contact-us
       For custodians, exchanges, asset managers, and institutions requiring custom solutions or VaaS
       
@@ -386,9 +379,6 @@ tools:
       
       INQUIRY ROUTING GUIDE:
       
-      For Retail or Self-Service Staking:
-      → Direct to: https://stake.everstake.com/dashboard/stake/ethereum/
-      
       For Institutional Staking, Yield Vaults, or Solana Access (SWQOS/ShredStream):
       → Contact: https://everstake.com/contact-us
       
@@ -410,7 +400,7 @@ tools:
     static_response: |
       EVERSTAKE SECURITY PROFILE
       
-      OVERVIEW: Everstake is the only major validator operator certified across all six institutional compliance standards simultaneously. Our globally distributed bare-metal infrastructure, multi-cloud architecture, and audited security frameworks deliver the uptime, transparency, and operational clarity required by institutional teams that cannot afford uncertainty.
+      OVERVIEW: Everstake is certified across six institutional compliance standards simultaneously. Infrastructure is globally distributed bare-metal with multi-cloud architecture and audited security frameworks.
       
       TRUST CENTER: https://security.everstake.com/
       REPORT VULNERABILITY: https://everstake.com/report-vulnerability
@@ -427,9 +417,9 @@ tools:
       Significance: Required by most US enterprise and institutional buyers as prerequisite for security review
       
       2. ISO/IEC 27001:2022 - CERTIFIED
-      International gold standard for information security management systems (ISMS). Confirms Everstake's ISMS complies with ISO/IEC 27001:2022, covering 93 prescribed Annex A security controls.
+      International standard for information security management systems (ISMS). Confirms Everstake's ISMS complies with ISO/IEC 27001:2022, covering 93 prescribed Annex A security controls.
       Issued by: Prescient Security
-      Significance: Global gold standard for ISMS — critical for non-US institutional and regulated entity buyers
+      Significance: Recognised internationally for ISMS — relevant for non-US institutional and regulated entity buyers
       
       3. NIST CSF - COMPLIANT
       National Institute of Standards and Technology Cybersecurity Framework — widely adopted US federal and enterprise standard covering Identify, Protect, Detect, Respond, and Recover functions.
@@ -483,7 +473,7 @@ tools:
     static_response: |
       EVERSTAKE INTEGRATIONS
       
-      OVERVIEW: Everstake integrates natively with all major institutional custody platforms, wallet providers, and developer frameworks. Staking and yield products can be added to your stack without changing internal custody, reporting, or compliance workflows.
+      OVERVIEW: Everstake integrates with the institutional custody platforms, wallet providers, and developer frameworks listed below. Staking and yield products can be added to your stack without changing internal custody, reporting, or compliance workflows.
       
       CUSTODY PLATFORM INTEGRATIONS:
       
@@ -522,7 +512,7 @@ tools:
       Case Study: https://everstake.com/assets/pdf/caseStudies/everstake-supports-trezor-in-integrating-staking-as-a-service-2026.pdf
       
       2. EXODUS (Software Wallet)
-      Everstake powers staking rewards for Exodus users, enabling secure and effortless earning on held assets.
+      Everstake powers staking rewards for Exodus users on held assets.
       
       3. CRYPTO.COM (Exchange/Platform)
       Everstake provides validator infrastructure for Crypto.com's staking services.
