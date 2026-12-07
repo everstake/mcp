@@ -23,6 +23,11 @@ const (
 
 	chainStatusActive = "active"
 
+	noAprMsg = "Everstake does not publish an APR for %s, so staking rewards cannot be estimated for it."
+
+	nonPositiveAmountMsg = "The amount to stake must be greater than 0."
+	noNetworkMsg         = "Specify either a network or a currency to estimate rewards for."
+
 	privacyNoticeNotAcceptedMsg = "The inquiry was not submitted: Everstake's privacy notice " +
 		"has not been accepted. The notice is available at https://everstake.com/privacy-notice."
 
@@ -87,15 +92,16 @@ func (s *MCPServer) GetChains(ctx context.Context, _ *sdkmcp.CallToolRequest) (*
 }
 
 type StakingCalculatorRequest struct {
-	Network  string  `json:"network" jsonschema:"The blockchain network to stake on, e.g. Ethereum, Solana, etc." required:"false"`
-	Currency string  `json:"currency" jsonschema:"The ticker symbol of the cryptocurrency to stake, e.g. ETH, SOL, etc." required:"false"`
+	// omitempty is what keeps these two out of the schema's required list.
+	Network  string  `json:"network,omitempty" jsonschema:"The blockchain network to stake on, e.g. Ethereum, Solana, etc."`
+	Currency string  `json:"currency,omitempty" jsonschema:"The ticker symbol of the cryptocurrency to stake, e.g. ETH, SOL, etc."`
 	Amount   float64 `json:"amount" jsonschema:"The amount of cryptocurrency to stake."`
 }
 
 type StakingCalculatorResponse struct {
 	Network                 string  `json:"network"`
 	Ticker                  string  `json:"ticker"`
-	CurrentAPYUsed          string  `json:"current_apy_used"`
+	NetAPRUsed              string  `json:"net_apr_used"`
 	Currency                string  `json:"currency"`
 	StakingURL              string  `json:"staking_url"`
 	Disclaimer              string  `json:"disclaimer"`
@@ -105,22 +111,54 @@ type StakingCalculatorResponse struct {
 }
 
 func (s *MCPServer) StakingCalculator(ctx context.Context, _ *sdkmcp.CallToolRequest, input StakingCalculatorRequest) (*sdkmcp.CallToolResult, any, error) {
+	if input.Amount <= 0 {
+		return &sdkmcp.CallToolResult{
+			IsError: true,
+			Content: []sdkmcp.Content{
+				&sdkmcp.TextContent{Text: nonPositiveAmountMsg},
+			},
+		}, nil, nil
+	}
+
+	requested := input.Network
+	if requested == "" {
+		requested = input.Currency
+	}
+	if requested == "" {
+		return &sdkmcp.CallToolResult{
+			IsError: true,
+			Content: []sdkmcp.Content{
+				&sdkmcp.TextContent{Text: noNetworkMsg},
+			},
+		}, nil, nil
+	}
+
 	chains, err := s.fetchChains(ctx)
 	if err != nil {
 		log.Logger.Error("failed to get chains for staking calculator", log.E(err))
 		return nil, nil, ErrFailedToFetchDashboard
 	}
 
+	// An empty input must never match a chain field that is also empty.
+	matches := func(field, value string) bool {
+		return value != "" && strings.EqualFold(field, value)
+	}
+
 	// currency/chain matching either currency/chain in chains
 	chainIx := slices.IndexFunc(chains, func(ch dashboard.Chain) bool {
-		return strings.EqualFold(ch.CurrencyCode, input.Currency) || strings.EqualFold(ch.Chain, input.Network) ||
-			strings.EqualFold(ch.Chain, input.Currency) || strings.EqualFold(ch.CurrencyCode, input.Network)
+		return matches(ch.CurrencyCode, input.Currency) || matches(ch.Chain, input.Network) ||
+			matches(ch.Chain, input.Currency) || matches(ch.CurrencyCode, input.Network)
 	})
 	if chainIx == -1 {
-		log.Logger.Warn("unsupported currency for staking calculator", log.V("currency", input.Currency))
-		return nil, nil, fmt.Errorf("unsupported currency: %s", input.Currency)
+		log.Logger.Warn("unsupported network for staking calculator", log.V("requested", requested))
+		return nil, nil, fmt.Errorf("unsupported network: %s", requested)
 	}
 	chain := chains[chainIx]
+
+	// Covers both networks that publish no APR and those still in development.
+	if chain.Apr <= 0 {
+		return newTextResult(fmt.Sprintf(noAprMsg, chain.Chain)), nil, nil
+	}
 
 	apr := chain.Apr
 	annualRewards := input.Amount * (apr / percentDivisor)
@@ -132,12 +170,12 @@ func (s *MCPServer) StakingCalculator(ctx context.Context, _ *sdkmcp.CallToolReq
 		Network:                 chain.Chain,
 		Ticker:                  strings.ToUpper(chain.CurrencyCode),
 		AmountStaked:            input.Amount,
-		CurrentAPYUsed:          fmt.Sprintf("%.2f%%", apr),
+		NetAPRUsed:              fmt.Sprintf("%.2f%%", apr),
 		EstimatedAnnualRewards:  annualRewards,
 		EstimatedMonthlyRewards: monthlyRewards,
 		Currency:                strings.ToUpper(chain.CurrencyCode),
 		StakingURL:              stakingURL,
-		Disclaimer:              "Estimates are based on current network APY and are not guaranteed. APY fluctuates based on network conditions, total stake, and validator performance.",
+		Disclaimer:              "Estimates are based on the current net APR, with Everstake's fee already deducted, and are not guaranteed. APR fluctuates based on network conditions, total stake, and validator performance.",
 	}
 
 	return nil, response, nil

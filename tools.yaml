@@ -332,7 +332,7 @@ tools:
       
       4. SUPPORTED PROTOCOL LIST
       URL: https://everstake.com/staking
-      Description: Full machine-readable list of all 130+ supported staking protocols with current APY, network details, and staking links.
+      Description: List of supported staking protocols with current APR and staking pages
       
       5. SECURITY TRUST CENTER
       URL: https://security.everstake.com/
@@ -559,8 +559,8 @@ tools:
     <<: *static_readonly_tool
     title: Staking Rewards Calculator
     description: |
-      Interactive staking reward estimator. Provide a network and stake amount to receive estimated annual and monthly rewards based on current APY. Works only with networks provided by the get_chains tool.
-      Data freshness: APY rates updated daily. MUST HAVE either currency or chain set.
+      Estimates annual and monthly staking rewards from the current net APR, with Everstake's fee already deducted. Requires amount and either network or currency. Supported networks match get_chains.
+      APR rates are updated daily.
 
   request_integration:
     title: Request Integration Contact
