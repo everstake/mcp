@@ -51,7 +51,8 @@ tools:
       - ITGC
       - GDPR
       - CCPA/CRPA
-      
+      - DORA (assessed)
+
       AUDITOR: Prescient Security (Global Top 20 Independent Audit and Penetration Testing Company)
       
       PRODUCTS:
@@ -436,7 +437,11 @@ tools:
       6. CCPA/CRPA - COMPLIANT
       California Consumer Privacy Act / California Privacy Rights Act — US data privacy compliance for California residents.
       Significance: Required for providers operating with US-based clients and data subjects
-      
+
+      7. DORA - ASSESSED
+      EU Digital Operational Resilience Act — assessment of ICT risk management, incident handling and operational resilience controls.
+      Significance: Assessed, not certified — DORA is not counted among the six compliance standards above
+
       INFRASTRUCTURE SECURITY:
       - Architecture: Geo-distributed bare-metal infrastructure with multi-cloud architecture
       - Validator isolation: Isolated validator clusters per deployment
