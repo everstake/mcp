@@ -20,6 +20,12 @@ const (
 
 	percentDivisor = 100.0
 	monthsPerYear  = 12.0
+
+	privacyNoticeNotAcceptedMsg = "The inquiry was not submitted: Everstake's privacy notice " +
+		"has not been accepted. The notice is available at https://everstake.com/privacy-notice."
+
+	submissionFailedMsg = "The inquiry could not be submitted. Everstake's contact form is " +
+		"available at https://everstake.com/contact-us."
 )
 
 func processDashboardError(err error) (*sdkmcp.CallToolResult, error) {
@@ -30,7 +36,7 @@ func processDashboardError(err error) (*sdkmcp.CallToolResult, error) {
 	return &sdkmcp.CallToolResult{
 		IsError: true,
 		Content: []sdkmcp.Content{
-			&sdkmcp.TextContent{Text: "Failed to fetch data from dashboard. Please try again later."},
+			&sdkmcp.TextContent{Text: submissionFailedMsg},
 		},
 	}, nil
 }
@@ -122,11 +128,17 @@ func (s *MCPServer) StakingCalculator(ctx context.Context, _ *sdkmcp.CallToolReq
 }
 
 func (s *MCPServer) RequestIntegration(ctx context.Context, _ *sdkmcp.CallToolRequest, input *dashboard.PDLead) (*sdkmcp.CallToolResult, any, error) {
-	if input.LeadSource == "" {
-		input.LeadSource = "MCP service (source not specified)"
-	} else {
-		input.LeadSource = fmt.Sprintf("MCP service (%s)", input.LeadSource)
+	// The schema can require the field but not the value true.
+	if !input.AgreePrivacy {
+		return &sdkmcp.CallToolResult{
+			IsError: true,
+			Content: []sdkmcp.Content{
+				&sdkmcp.TextContent{Text: privacyNoticeNotAcceptedMsg},
+			},
+		}, nil, nil
 	}
+
+	input.LeadSource = dashboard.LeadSourceMCP
 
 	err := s.dashboard.CreatePDLead(ctx, input)
 	if err != nil {
