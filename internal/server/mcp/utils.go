@@ -2,6 +2,7 @@ package mcp
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
 	"mcp-server/pkg/log"
 	"reflect"
@@ -23,10 +24,21 @@ func newTextResult(response string) *sdkmcp.CallToolResult {
 	}
 }
 
-func newJSONResult(obj any) *sdkmcp.CallToolResult {
-	return &sdkmcp.CallToolResult{
-		StructuredContent: map[string]any{"data": obj},
+// The spec asks for the serialised JSON in a text block alongside
+// StructuredContent, for clients that only read Content.
+func newJSONResult(obj any) (*sdkmcp.CallToolResult, error) {
+	data := map[string]any{"data": obj}
+	text, err := json.Marshal(data)
+	if err != nil {
+		return nil, fmt.Errorf("marshal tool result: %w", err)
 	}
+
+	return &sdkmcp.CallToolResult{
+		StructuredContent: data,
+		Content: []sdkmcp.Content{
+			&sdkmcp.TextContent{Text: string(text)},
+		},
+	}, nil
 }
 
 func staticTextTool(response string) sdkmcp.ToolHandler {

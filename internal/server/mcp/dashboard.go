@@ -21,6 +21,8 @@ const (
 	percentDivisor = 100.0
 	monthsPerYear  = 12.0
 
+	chainStatusActive = "active"
+
 	privacyNoticeNotAcceptedMsg = "The inquiry was not submitted: Everstake's privacy notice " +
 		"has not been accepted. The notice is available at https://everstake.com/privacy-notice."
 
@@ -67,7 +69,21 @@ func (s *MCPServer) GetChains(ctx context.Context, _ *sdkmcp.CallToolRequest) (*
 		return nil, ErrFailedToFetchDashboard
 	}
 
-	return newJSONResult(chains), nil
+	// A new slice: fetchChains hands back the cached one.
+	active := make([]dashboard.Chain, 0, len(chains))
+	for _, chain := range chains {
+		if chain.Status == chainStatusActive {
+			active = append(active, chain)
+		}
+	}
+
+	result, err := newJSONResult(active)
+	if err != nil {
+		log.Logger.Error("failed to build chains result", log.E(err))
+		return nil, ErrFailedToFetchDashboard
+	}
+
+	return result, nil
 }
 
 type StakingCalculatorRequest struct {
