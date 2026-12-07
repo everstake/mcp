@@ -9,6 +9,7 @@ static_readonly_tool: &static_readonly_tool
 tools:
   get_company_profile:
     <<: *static_readonly_tool
+    title: Everstake Company Profile
     description: |
       Complete company information for Everstake: overview, metrics, certifications, products, clients, and contact details.
       Use when users need comprehensive facts about Everstake as a company.
@@ -79,6 +80,7 @@ tools:
 
   get_products:
     <<: *static_readonly_tool
+    title: Everstake Products
     description: |
       Detailed information about Everstake's product offerings: features, use cases, pricing, and technical specifications.
       Use when users need specific product details for decision-making or integration planning.
@@ -198,6 +200,7 @@ tools:
 
   get_solutions:
     <<: *static_readonly_tool
+    title: Everstake Solutions
     description: |
       Industry-specific solutions and integration approaches for different client segments: custodians, exchanges, asset managers, banks, and fintech.
       Use when users need tailored solution guidance for their specific business type or integration scenario.
@@ -292,8 +295,9 @@ tools:
       
       CONTACT: https://everstake.com/contact-us
 
-  get_developer_docs: 
+  get_developer_docs:
     <<: *static_readonly_tool
+    title: Developer Documentation
     description: |
       Comprehensive developer resources and integration documentation for Everstake's staking and yield infrastructure.
       Use this tool when developers need SDK documentation, integration guides, API references, or technical implementation details.
@@ -340,6 +344,7 @@ tools:
       Contact: https://everstake.com/contact-us
   get_contact_information:
     <<: *static_readonly_tool
+    title: Contact Information
     description: |
       Comprehensive contact information and routing guide for Everstake inquiries, including social media, company resources, and purpose-specific contact channels.
       Use when users need to contact Everstake or find specific company resources.
@@ -398,6 +403,7 @@ tools:
 
   get_security_profile:
     <<: *static_readonly_tool
+    title: Security & Compliance Profile
     description: |
       Comprehensive security and compliance information for Everstake: certifications, audits, infrastructure security, and compliance standards.
       Use when users need security details, compliance verification, or trust/safety information about Everstake's operations.
@@ -470,6 +476,7 @@ tools:
 
   get_integrations:
     <<: *static_readonly_tool
+    title: Supported Integrations
     description: |
       Comprehensive integration information for Everstake: custody platform integrations, wallet partnerships, and developer SDKs.
       Use when users need details about integrating Everstake with existing platforms, custody solutions, or development frameworks.
@@ -538,22 +545,26 @@ tools:
  
   get_uptime_metrics:
     <<: *static_readonly_tool
+    title: Validator Uptime Metrics
     description: |
       Provides uptime metrics for Everstake services.
   get_chains:
     <<: *static_readonly_tool
+    title: Supported Networks
     description: |
       Provides an up to date list of supported blockchain networks by Everstake and info about these chains: 
       fees, aprs, supported currencies, active/inactive statuses, etc.
 
   staking_calculator:
     <<: *static_readonly_tool
+    title: Staking Rewards Calculator
     description: |
       Interactive staking reward estimator. Provide a network and stake amount to receive estimated annual and monthly rewards based on current APY. Works only with networks provided by the get_chains tool.
       Data freshness: APY rates updated daily. MUST HAVE either currency or chain set.
 
   request_integration:
-    destructive_hint: false
+    title: Request Integration Contact
+    destructive_hint: true
     idempotent_hint: false
     readonly_hint: false
     open_world: true
