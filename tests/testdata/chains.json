@@ -1,0 +1,59 @@
+[
+  {
+    "chain": "Ethereum",
+    "currency_code": "eth",
+    "status": "active",
+    "apr": 3.11,
+    "fee": 10,
+    "description": "Ethereum staking with Everstake.",
+    "website": "https://ethereum.org",
+    "reward_frequency": "Every epoch",
+    "unbound_period": "Variable",
+    "b2_text": "Contact john.doe@example.com for enterprise onboarding.",
+    "b3_text": "Escalate to jane.roe@example.com",
+    "b2_enable_email": true,
+    "b3_enable_call": true,
+    "title": "Ethereum Staking",
+    "keywords": "eth, staking, validator",
+    "chain_id": 1,
+    "index": 7,
+    "currency_id": 42,
+    "logo_white": "https://cdn.example.com/eth-white.svg",
+    "logo_black": "https://cdn.example.com/eth-black.svg"
+  },
+  {
+    "chain": "Solana",
+    "currency_code": "sol",
+    "status": "active",
+    "apr": 6.4,
+    "fee": 7
+  },
+  {
+    "chain": "Aptos",
+    "currency_code": "apt",
+    "status": "active",
+    "apr": 7.25,
+    "fee": 8
+  },
+  {
+    "chain": "Polygon",
+    "currency_code": "pol",
+    "status": "active",
+    "apr": 0,
+    "fee": 10
+  },
+  {
+    "chain": "Somnia",
+    "currency_code": "somi",
+    "status": "active",
+    "apr": 0,
+    "b2_text": "Reach out to ops.lead@example.com before launch."
+  },
+  {
+    "chain": "Cube",
+    "currency_code": "cube",
+    "status": "inactive",
+    "apr": 12.5,
+    "fee": 10
+  }
+]
