@@ -7,6 +7,8 @@ import (
 	"github.com/pkg/errors"
 )
 
+const LeadSourceMCP = "MCP"
+
 type PDLead struct {
 	FirstName   string `json:"first_name" jsonschema:"First name of the contact" required:"true"`
 	LastName    string `json:"last_name" jsonschema:"Last name of the contact" required:"true"`
@@ -21,14 +23,23 @@ type PDLead struct {
 	CustodySolution        string `json:"custody_solution,omitempty" jsonschema:"Custody solution: Anchorage, BitGo, Circle, Coinbase Custody, Copper, Fireblocks, Gemini, Ledger Enterprise, MetaMask, Sygnum, Taurus Group, Self Custody, Other"`
 	ApproximateStakeSize   string `json:"approximate_stake_size,omitempty" jsonschema:"Approximate stake size: <$1M, $2M–$5M, $5M–$10M, >$10M"`
 	ImplementationTimeline string `json:"implementation_timeline,omitempty" jsonschema:"Implementation timeline: ASAP, 1–3 Months, 3+ Months"`
-	LeadSource             string `json:"lead_source,omitempty" jsonschema:"Source of the lead — set automatically by the server, do not ask the user"`
+	// json:"-" keeps it out of the input schema; the server assigns it.
+	LeadSource string `json:"-"`
 
+	// No omitempty: that is what marks it required in the generated schema.
+	AgreePrivacy   bool `json:"agree_privacy" jsonschema:"Whether the contact has accepted Everstake's privacy notice at https://everstake.com/privacy-notice. Must be true; a submission is rejected otherwise"`
 	SendNewsletter bool `json:"agree_news,omitempty" jsonschema:"Whether the contact consents to receive Everstake marketing communications"`
+}
+
+// Re-attaches LeadSource, which PDLead hides from JSON.
+type leadPayload struct {
+	*PDLead
+	LeadSource string `json:"lead_source"`
 }
 
 // CreatePDLead submits a lead to the dashboard backend. The backend returns 200 with an empty body on success.
 func (d *Dashboard) CreatePDLead(ctx context.Context, lead *PDLead) error {
-	payload, err := json.Marshal(lead)
+	payload, err := json.Marshal(leadPayload{PDLead: lead, LeadSource: lead.LeadSource})
 	if err != nil {
 		return errors.Wrap(err, "failed to marshal lead")
 	}
