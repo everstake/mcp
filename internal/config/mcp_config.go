@@ -40,6 +40,7 @@ type (
 	ToolConfig struct {
 		InputSchema     map[string]interface{} `yaml:"input_schema"`
 		Name            string                 `yaml:"-"`
+		Title           string                 `yaml:"title"`
 		Description     string                 `yaml:"description"`
 		StaticResponse  string                 `yaml:"static_response"`
 		ToolAnnotations `yaml:",inline"`
@@ -82,9 +83,12 @@ func (tc *ToolConfig) ToTool() *mcp.Tool {
 
 	return &mcp.Tool{
 		Name:        tc.Name,
+		Title:       tc.Title,
 		Description: tc.Description,
 		InputSchema: schema,
 		Annotations: &mcp.ToolAnnotations{
+			// mirrored from Tool.Title for pre-2025-06-18 clients
+			Title:           tc.Title,
 			DestructiveHint: &tc.DestructiveHint,
 			IdempotentHint:  tc.IdempotentHint,
 			OpenWorldHint:   &tc.OpenWorld,

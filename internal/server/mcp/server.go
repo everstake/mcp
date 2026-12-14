@@ -45,7 +45,7 @@ func New(mcpCfg *config.ToolsConfig, dashboardClient *dashboard.Dashboard) (*MCP
 	s.AddTool(mcps.mcpConfig.GetContactInformation.ToTool(), staticTextTool(mcpCfg.GetContactInformation.StaticResponse))
 	s.AddTool(mcps.mcpConfig.GetUptimeMetrics.ToTool(), mcps.GetUptimeMetrics)
 	s.AddTool(mcps.mcpConfig.GetChains.ToTool(), mcps.GetChains)
-	s.AddTool(mcps.mcpConfig.GetProducts.ToTool(), staticTextTool(mcpCfg.GetProducts.StaticResponse))
+	s.AddTool(mcps.mcpConfig.GetProducts.ToTool(), mcps.GetProducts)
 	s.AddTool(mcps.mcpConfig.GetSolutions.ToTool(), staticTextTool(mcpCfg.GetSolutions.StaticResponse))
 	s.AddTool(mcps.mcpConfig.GetSecurityProfile.ToTool(), staticTextTool(mcpCfg.GetSecurityProfile.StaticResponse))
 	s.AddTool(mcps.mcpConfig.GetIntegrations.ToTool(), staticTextTool(mcpCfg.GetIntegrations.StaticResponse))

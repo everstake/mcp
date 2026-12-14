@@ -1,0 +1,12 @@
+{
+  "id": "global-stats",
+  "value": {
+    "networksSupported": "130+",
+    "numberOfDelegators": 1600000,
+    "totalStakeUsd": 7000000000,
+    "rewardsPaidUsd": 700000000,
+    "institutionalClients": 120,
+    "clientRetention": 98,
+    "serviceUptime": 99.98
+  }
+}
